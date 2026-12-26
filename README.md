@@ -1,5 +1,7 @@
 # Krikbuzz Live
 
+**Live app: [krikbuzz-skbs.onrender.com](https://krikbuzz-skbs.onrender.com)**
+
 A live cricket match centre: ball-by-ball scores, over predictions, fan chat and answers from the match data. Every ball is also played out as an animation, and the score changes when you see the result. It works in light and dark, from small phones to wide screens.
 
 The look is built around one thing, a new **red Test cricket ball**: polished red leather, a raised seam and white stitching. [The design page](docs/design.md) has the rules behind it.
@@ -127,4 +129,4 @@ npm run ai:eval                                 # real AI requests; needs GEMINI
 - [What is verified, and what is not](docs/verification.md)
 - [Evaluation report](docs/evaluation/report.md), with [load tests](docs/evaluation/load-tests.md), [AI results](docs/evaluation/ai.md) and [walkthrough answers](docs/evaluation/walkthrough.md)
 
-**Status:** complete and tested on one machine. AI features were checked against live Gemini. It has run on a real Atlas cluster, in throwaway databases. Not yet deployed. [What is verified](docs/verification.md) has the details.
+**Status:** complete, and live on Render at [krikbuzz-skbs.onrender.com](https://krikbuzz-skbs.onrender.com). The test and load results in these docs come from one machine, not from the deployed app. AI features were checked against live Gemini. It has run on a real Atlas cluster, in throwaway databases. [What is verified](docs/verification.md) has the details.

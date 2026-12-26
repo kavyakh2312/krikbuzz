@@ -1,6 +1,6 @@
 # Deployment: MongoDB Atlas, Render and Gemini
 
-Nothing is deployed yet. On 26 December 2026 Render's facts were checked again, `render.yaml` against its published schema, and its build and start commands were run on a clean copy with production settings: healthy in 2.4 s, all 32 contract checks passed, 128 MB of memory with 100 viewers. Atlas facts are from 23 December.
+The app is live on Render at [krikbuzz-skbs.onrender.com](https://krikbuzz-skbs.onrender.com). Before that, on 26 December 2026, Render's facts were checked again, `render.yaml` against its published schema, and its build and start commands were run on a clean copy with production settings: healthy in 2.4 s, all 32 contract checks passed, 128 MB of memory with 100 viewers. Atlas facts are from 23 December.
 
 ## Before you start
 
