@@ -48,6 +48,6 @@ export class DailyUse {
   async #save(key) {
     const { value } = await Setting.findOneAndUpdate({ _id: key }, { $inc: { value: 1 } }, { upsert: true, returnDocument: 'after' }).lean();
     if (key === this.#key) this.used = Math.max(this.used, value); // other servers count too
-    if (value === 1) await Setting.deleteMany({ _id: { $regex: /^ai-requests /, $ne: key } });
+    if (value === 1) await Setting.deleteMany({ _id: { $regex: /^ai-requests /, $lt: key } });
   }
 }
