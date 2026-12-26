@@ -118,7 +118,7 @@ npm run ai:eval                                 # real AI requests; needs GEMINI
 ## Docs
 
 - [Specification and decisions](docs/spec.md)
-- [Architecture](docs/architecture.md): data model, ball pipeline, scaling, AI safety, walkthrough answers
+- [Architecture](ARCHITECTURE.md): data model, ball pipeline, scaling, AI safety, walkthrough answers
 - [Interface](docs/design.md): the audit, the design system and its rules
 - [Match animations](docs/animation.md): how a stored ball becomes a scene
 - [Community matches: how scoring works](docs/community-scoring.md), and [the plan](docs/community-plan.md)
