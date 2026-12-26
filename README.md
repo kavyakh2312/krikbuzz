@@ -25,6 +25,27 @@ People can also set up their own friendly matches, public or private, and score 
 - **Friendly matches:** set up teams and rules, toss the coin, score by thumb, even with no signal. Corrections, wagon wheels, sharing and private matches.
 - **Match control** for admins.
 
+## Feature status
+
+| Feature | Status |
+|---|---|
+| Sign-up, login and roles | Done |
+| Live balls over REST and WebSocket, with catch-up after a dropped connection | Done |
+| Scorecard, insights and ball animations | Done |
+| Over predictions, points and leaderboard | Done |
+| Fan chat, with rate limit and moderation | Done. Weaker when the AI is away |
+| Commentary, Ask the match, innings summaries | Done. Rules take over without an AI key |
+| Admin match control | Done |
+| Friendly matches, with offline scoring | Done. On a server they need `COMMUNITY_MONGODB_URI` |
+| Offline scorecard | Done, checked in Edge |
+| Installing it as an app | Built, not tried |
+| Wicket notifications | Built, never delivered to a real device |
+| Voice questions | Built, never tried with a microphone |
+| More than one server, through Redis | Built, tested only with a stand-in for Redis |
+| A feed of real matches | Not built. The main matches are simulated |
+
+The evidence is in [the evaluation report](docs/evaluation/report.md#requirements).
+
 ## Tech stack
 
 | Part | Built with |
@@ -85,6 +106,15 @@ The rest is explained in [.env.example](.env.example).
 
 For front-end work, run `npm run dev` and `npm run dev:client` side by side. To look at one animation frame by frame, open `http://localhost:5173/lab.html?type=bowled`.
 
+## Test logins
+
+| Role | How to log in |
+|---|---|
+| Fan | Sign up in the [live app](https://krikbuzz-skbs.onrender.com) with a name, any email address and a password of 6 characters or more. No email is sent and nothing needs confirming |
+| Admin | Not published here, because an admin can add balls to the live matches. Running it yourself: set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (8 characters or more) in `.env` and restart. The account is created or updated at every start |
+
+Watching, the scorecard, the leaderboard and reading chat need no login. Predicting, chatting and Ask need a fan account. Match control needs the admin.
+
 ## Test it
 
 `npm test` never touches your Atlas data. It and the local load tests start a throwaway MongoDB of their own, downloaded once (about 600 MB). GitHub runs the same tests on every push. Commands that are given an address (`load -- https://…`, `check:contract`) work on a running app, so they add test accounts, chat and predictions to its database.
@@ -101,6 +131,28 @@ npm run load:cluster                            # two servers sharing Redis, and
 npm run check:contract -- https://...           # every contract route and rule, from outside
 npm run ai:eval                                 # real AI requests; needs GEMINI_API_KEY in .env
 ```
+
+## AI usage log
+
+**In the app** (Gemini, `gemini-3.5-flash-lite`, or any OpenAI-style API)
+
+| Where | What the AI does | What keeps it honest |
+|---|---|---|
+| Commentary | Words one line per ball | Names, numbers and events must match the stored ball, or our own line is used |
+| Ask the match | Picks a stored query, and may reword the answer | Code works out the answer. A rewording that changes it is thrown away |
+| Chat | Judges messages | A word filter runs first, and alone if the AI is away |
+| Innings summary | Rewords the highlights | Same check as Ask |
+
+**While building it**
+
+| Date | What |
+|---|---|
+| 23 December 2026 | First check against real Gemini passed 12 of 14. It led to a better prompt, two new bowler queries and a check on how a wicket fell. The final version passed 20 of 20 |
+| 25 December 2026 | Evaluated with real Gemini: 59 questions, 0 wrong answers; 57 of 71 commentary lines used; 18 of 18 chat messages judged correctly |
+| 26 December 2026 | Claude Code (Anthropic) used in development, during the red ball redesign and the move to MongoDB Atlas |
+| 27 December 2026 | Claude Code checked the live endpoints and wrote or updated parts of these docs |
+
+This log is not complete: the full prompt history was not kept. How the AI was evaluated is in [ai.md](docs/evaluation/ai.md).
 
 ## What is where
 
@@ -120,7 +172,7 @@ npm run ai:eval                                 # real AI requests; needs GEMINI
 ## Docs
 
 - [Specification and decisions](docs/spec.md)
-- [Architecture](ARCHITECTURE.md): data model, ball pipeline, scaling, AI safety, walkthrough answers
+- [Architecture](ARCHITECTURE.md): data model, ball pipeline, trade-offs, scaling, AI safety, walkthrough answers
 - [Interface](docs/design.md): the audit, the design system and its rules
 - [Match animations](docs/animation.md): how a stored ball becomes a scene
 - [Community matches: how scoring works](docs/community-scoring.md), and [the plan](docs/community-plan.md)

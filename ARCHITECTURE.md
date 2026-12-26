@@ -48,6 +48,20 @@ erDiagram
   OVER_RESULT ||--o{ PREDICTION : settles
 ```
 
+## Trade-offs
+
+| We chose | Over | What we gain | What it costs |
+|---|---|---|---|
+| Ordered writes | One MongoDB transaction per ball | No locks. A crash inside a transaction froze a match for 81 s | Every writer must be able to finish a half-written ball |
+| The ball log as the outbox | A separate outbox or a queue | One record of the truth, fewer parts | Each server polls the database every 250 ms per watched match |
+| Scorecard inside the match document | Working it out on each read | Score and card can't disagree | A bigger document, rewritten every ball |
+| One Node service, Redis optional | Separate services from the start | Cheap, and simple to run | One process sends to every fan, which is the first limit reached |
+| Raw WebSockets with `seq` | A library such as Socket.IO | Matches the contract, and replay is simple | We wrote reconnecting ourselves |
+| Standbys that watch the clock | A leader lease | Takeover without waiting for a lease to expire | On an overloaded machine the gap can pass 3 s |
+| Code answers, AI only rewords | Letting the AI answer freely | No invented figures in our tests | Some true AI lines are thrown away, and unusual questions are refused |
+| Deleting balls after `KEEP_DAYS` | Keeping everything | Fits a small database | Older balls can't be replayed |
+| A 7-day token holding only the user id | Sessions stored on the server | Simple. Role changes still apply at once | Logging out doesn't cancel the token |
+
 ## Predictions
 
 - **One per over:** a unique index decides, not a check in code.
