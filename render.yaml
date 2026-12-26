@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: krikbuzz-live
+    runtime: node
+    region: singapore
+    # Not "free": a free instance sleeps, which stops the simulator.
+    plan: starter
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    # A deploy restarts the live match, so it only happens when somebody asks for it.
+    autoDeployTrigger: "off"
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: NODE_VERSION, value: "24" }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: MONGODB_URI, sync: false }
+      - { key: COMMUNITY_MONGODB_URI, sync: false } # friendly matches; they are off if it is empty
+      - { key: ADMIN_EMAIL, sync: false }
+      - { key: ADMIN_PASSWORD, sync: false }
+      - { key: GEMINI_API_KEY, sync: false }

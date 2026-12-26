@@ -1,0 +1,39 @@
+{
+  "name": "@krikbuzz/server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch-path=src --env-file-if-exists=../.env src/server.js",
+    "build": "node build.js",
+    "start": "node --env-file-if-exists=../.env dist/server.js",
+    "test": "vitest run",
+    "load": "node tests/load/fanout.js",
+    "load:realtime": "node tests/load/realtime.js",
+    "load:cluster": "node tests/load/cluster.js",
+    "load:replay": "node tests/load/replay.js",
+    "load:storage": "node tests/load/storage.js",
+    "load:failover": "node tests/load/failover.js",
+    "ai:eval": "node --env-file-if-exists=../.env tests/load/ai-eval.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "compression": "^1.8.2",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "ioredis": "^6.2.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.6",
+    "pino": "^10.4.0",
+    "web-push": "^4.0.0",
+    "ws": "^8.23.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "ioredis-mock": "^9.0.0",
+    "mongodb-memory-server-core": "^12.1.0",
+    "rolldown": "^1.5.1",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  }
+}

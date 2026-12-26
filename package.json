@@ -1,0 +1,22 @@
+{
+  "name": "krikbuzz-live",
+  "private": true,
+  "type": "module",
+  "workspaces": ["server", "client"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "build": "npm run build -w client && npm run build -w server",
+    "start": "npm start -w server",
+    "test": "npm test -w server",
+    "load": "npm run load -w server",
+    "load:realtime": "npm run load:realtime -w server --",
+    "load:cluster": "npm run load:cluster -w server --",
+    "check:contract": "node server/tests/load/contract.js",
+    "ai:eval": "npm run ai:eval -w server",
+    "load:replay": "npm run load:replay -w server",
+    "load:storage": "npm run load:storage -w server --",
+    "load:failover": "npm run load:failover -w server"
+  }
+}

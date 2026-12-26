@@ -1,0 +1,176 @@
+/*
+ * One red Test ball, in two lights. Every colour is written once, as light-dark(day, night):
+ * ivory and burgundy by day, charcoal and burgundy by night. This is the only stylesheet that
+ * names a raw colour. server/tests/unit/design.test.js checks that, and the contrast.
+ *
+ * What is made of leather (the header and footer, the scoreboard, the scorer's board, the
+ * toss) is the same deep red hide in both, as the ball is at a real ground. The wagon wheel is
+ * a real field, so it only asks for the night colours. The colours are declared again on each
+ * of those, because a colour is settled where it is declared.
+ */
+:is(.top, .foot, .board-box, .score-bar, .pad-left, .toss-stage), .wheel, .wagon-key { color-scheme: dark; color: var(--text); }
+:root, .stage { color-scheme: light dark; }
+:root[data-theme=light], :root[data-theme=light] .stage { color-scheme: light; }
+:root[data-theme=dark], :root[data-theme=dark] .stage { color-scheme: dark; }
+
+/* On leather, the page's own names mean the hide's colours. What is pressed is thread-coloured. */
+:root :is(.top, .foot, .board-box, .score-bar, .pad-left, .toss-stage) {
+  --bg: var(--hide-2);
+  --bg-2: var(--hide-2);
+  --surface: var(--hide);
+  --elevated: var(--hide-raised);
+  --fill: var(--hide-fill);
+  --fill-2: var(--hide-fill-2);
+  --text-2: var(--hide-text-2);
+  --text-3: var(--hide-text-3);
+  --divider: var(--hide-line);
+  --border: var(--hide-border);
+  --accent: var(--hide-accent);
+  --press: var(--stitch);
+  --press-2: var(--on-press);
+  --on-press: var(--hide);
+  --heading: var(--text);
+}
+:root, .stage, .top, .foot, .board-box, .score-bar, .pad-left, .wheel, .wagon-key, .toss-stage {
+
+  /* Surfaces, back to front: ivory by day, charcoal by night */
+  --bg: light-dark(#f7f4f0, #151214);
+  --bg-2: light-dark(#efe8e1, #1d181b);
+  --surface: light-dark(#fffdfb, #241b1f);
+  --elevated: light-dark(#ffffff, #2e2227);
+  --fill: light-dark(#f0e7e0, #38292f);
+  --fill-2: light-dark(#e2d4cb, #4d383f);
+
+  /* Text and lines. Names of things are burgundy on ivory. */
+  --text: light-dark(#20191b, #f5eeee);
+  --heading: light-dark(#4a0e1d, #f8efec);
+  --text-2: light-dark(#54444a, #d6c8ca);
+  --text-3: light-dark(#695960, #bba9ad);
+  --field: light-dark(#ffffff, #1a1518);
+  --track: light-dark(#ebe1d9, #1a1518);
+  --thumb: light-dark(#ffffff, #4d383f);
+
+  --divider: light-dark(#e5dad2, #41313a);
+  --border: light-dark(#8d7a79, #9c868b);
+
+  /* Red as ink: live, chosen, a link. Errors are orange, so the two never mix. */
+  --accent: light-dark(#a6192e, #ff8f8a);
+  --accent-2: light-dark(#741426, #ffaca6);
+  --on-accent: light-dark(#ffffff, #2b0a10);
+  --accent-soft: light-dark(#f8e1df, #4a1622);
+
+  /* Red as leather: what is there to be pressed, and what has been */
+  --press: light-dark(#a6192e, #c8293f);
+  --press-2: light-dark(#741426, #a81f34);
+  --on-press: light-dark(#fffaf5, #fffaf5);
+
+  /* States */
+  --live: var(--accent);
+  --success: light-dark(#0f6038, #86d9a0);
+  --success-soft: light-dark(#d8eedf, #1c3a27);
+  --warning: light-dark(#875306, #fabd4b);
+  --warning-soft: light-dark(#fbebcb, #352a12);
+  --error: light-dark(#a03a00, #ffa25e);
+  --error-2: light-dark(#823000, #ffb67f);
+  --on-error: light-dark(#ffffff, #241003);
+  --error-soft: light-dark(#fdeadb, #3f220f);
+
+  /* What a ball did. Each one also has its own text, so colour is never the only sign. */
+  --o-run: var(--fill);
+  --o-run-ink: var(--text);
+  --o-dot-ink: var(--text-3);
+  --o-extra: var(--border);
+  --o-four: light-dark(#20191b, #f8efec);
+  --o-four-ink: light-dark(#ffffff, #20191b);
+  --o-six: light-dark(#efb23a, #fabd4b);
+  --o-six-ink: light-dark(#20191b, #20191b);
+  --o-wicket: light-dark(#b72427, #d23338);
+  --o-wicket-2: light-dark(#9a1b1f, #b9282c);
+  --o-wicket-ink: light-dark(#ffffff, #ffffff);
+
+  /* Words on the animated ground: dark on a sunlit stand, pale on a dark one */
+  --stand: light-dark(#c9d3da, #152030);
+  --turf: light-dark(#68a45f, #1d4f45);
+  --call: light-dark(#0f1a25, #f4f7fa);
+  --call-wicket: light-dark(#a3171b, #ff7a74);
+  --call-six: light-dark(#6d4100, #fabd4b);
+  --call-quiet: light-dark(#2f3e4c, #b9c6d3);
+  --halo: light-dark(rgb(250 253 255 / .85), rgb(6 12 20 / .78));
+
+  --scrim: light-dark(rgb(32 12 17 / .52), rgb(6 3 4 / .76));
+  /* Depth: a hairline and a soft fall by day; by night a lit top edge, since shadows don't show */
+  --shadow-1: 0 0 0 1px light-dark(rgb(74 14 29 / .08), rgb(255 255 255 / .04)), 0 1px 2px light-dark(rgb(74 14 29 / .06), rgb(0 0 0 / .3)), inset 0 1px light-dark(rgb(255 255 255 / 0), rgb(255 255 255 / .04));
+  --shadow-2: 0 0 0 1px light-dark(rgb(74 14 29 / .09), rgb(255 255 255 / .08)), 0 .25rem .75rem light-dark(rgb(74 14 29 / .1), rgb(0 0 0 / .35)), 0 1.25rem 3rem light-dark(rgb(74 14 29 / .18), rgb(0 0 0 / .5));
+  --shadow-3: 0 .125rem .25rem light-dark(rgb(74 14 29 / .1), rgb(0 0 0 / .3)), 0 1.5rem 3rem -1.5rem light-dark(rgb(74 14 29 / .5), rgb(0 0 0 / .8));
+
+  /* The ball: polished red, its shaded side, and the thread along the seam */
+  --leather: light-dark(#a6192e, #9d1a2d);
+  --leather-2: light-dark(#741426, #6a1222);
+  --leather-lit: light-dark(#cf4252, #c23a4a);
+  --stitch: light-dark(#fbf1e4, #f6e9d8);
+
+  /* The hide: the same ball, worn in. Burgundy by day and by night. */
+  --hide: light-dark(#4a0e1d, #4a0e1d);
+  --hide-2: light-dark(#390a16, #390a16);
+  --hide-raised: light-dark(#5c1527, #5c1527);
+  --hide-fill: light-dark(#651b2e, #651b2e);
+  --hide-fill-2: light-dark(#7e2b40, #7e2b40);
+  --hide-line: light-dark(#6d2639, #6d2639);
+  --hide-border: light-dark(#bd888e, #bd888e);
+  --hide-text-2: light-dark(#ecd8d6, #ecd8d6);
+  --hide-text-3: light-dark(#dabbbb, #dabbbb);
+  --hide-accent: light-dark(#ffaba3, #ffaba3);
+  /* Grain to lay over it (mixed in as soft light), and a seam pressed into it */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='.8' lighting-color='white'%3E%3CfeDistantLight azimuth='235' elevation='30'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+  --emboss: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 400' fill='none'%3E%3Cpath d='M200 -20Q10 200 200 420' stroke='black' stroke-opacity='0.42' stroke-width='3' stroke-dasharray='none'/%3E%3Cpath d='M203 -20Q13 200 203 420' stroke='white' stroke-opacity='0.13' stroke-width='1.5' stroke-dasharray='none'/%3E%3Cpath d='M189.5 -20Q-0.5 200 189.5 420' stroke='black' stroke-opacity='0.3' stroke-width='11' stroke-dasharray='3 7'/%3E%3Cpath d='M188 -20Q-2 200 188 420' stroke='white' stroke-opacity='0.13' stroke-width='11' stroke-dasharray='3 7'/%3E%3Cpath d='M213.5 -20Q23.5 200 213.5 420' stroke='black' stroke-opacity='0.3' stroke-width='11' stroke-dasharray='3 7'/%3E%3Cpath d='M212 -20Q22 200 212 420' stroke='white' stroke-opacity='0.13' stroke-width='11' stroke-dasharray='3 7'/%3E%3Cpath d='M170 -20Q-20 200 170 420' stroke='black' stroke-opacity='0.26' stroke-width='3' stroke-dasharray='9 7'/%3E%3Cpath d='M169 -20Q-21 200 169 420' stroke='white' stroke-opacity='0.09' stroke-width='3' stroke-dasharray='9 7'/%3E%3Cpath d='M232 -20Q42 200 232 420' stroke='black' stroke-opacity='0.26' stroke-width='3' stroke-dasharray='9 7'/%3E%3Cpath d='M231 -20Q41 200 231 420' stroke='white' stroke-opacity='0.09' stroke-width='3' stroke-dasharray='9 7'/%3E%3C/svg%3E");
+  /* A figure on the board: pressed into the hide, dark at the top lip and lit at the bottom one */
+  --plate: light-dark(#330813, #330813);
+  --plate-edge: inset 0 .05em .09em rgb(0 0 0 / .55), inset 0 0 0 1px rgb(0 0 0 / .22), 0 1px rgb(255 255 255 / .13);
+
+  /* The wagon wheel's grass, mown in bands. The one green left: it is a real field. */
+  --grass: light-dark(#1c5741, #1c5741);
+  --grass-2: light-dark(#216149, #216149);
+}
+:root {
+  /* Type: one family to read, its condensed cut for numbers and names of things */
+  --font: 'Sofia Sans Variable', system-ui, sans-serif;
+  --font-score: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
+  --t-1: .8125rem;
+  --t-2: .9375rem;
+  --t-3: 1rem;
+  --t-4: 1.1875rem;
+  --t-5: 1.625rem;
+  --t-6: clamp(2.25rem, 1.75rem + 2vw, 3.25rem);
+  --w-strong: 650;
+  --w-score: 750;
+  --w-sign: 800;
+
+  /* Space, corners, movement */
+  --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem;
+  --gutter: 1rem;
+  --page: 82rem;
+  --r-tag: .25rem;
+  --r-control: .5rem;
+  --r-surface: .75rem;
+  --quick: .14s cubic-bezier(.2, 0, .2, 1);
+  --calm: .22s cubic-bezier(.2, .8, .3, 1);
+
+  /* The score that follows you down the match page */
+  --bar: 2.75rem;
+  --z-tabs: 10; --z-bar: 11; --z-top: 20; --z-toast: 40;
+}
+
+/* A team's colour as the server sends it is made for a kit. On a page it is toned to
+   stand out from the surface by 3:1 or more, in either light. */
+.team {
+  --team-mark: light-dark(color-mix(in oklab, var(--team) 76%, #000000), color-mix(in oklab, var(--team) 90%, #141d27));
+  /* Behind a crest's letters: deep enough for white by either light */
+  --team-deep: color-mix(in oklab, var(--team) 52%, #150a0b);
+  --team-ink: #ffffff;
+}
+/* On the hide every kit is toned lighter, red ones above all */
+:root :is(.top, .board-box, .score-bar, .pad-left, .toss-stage) .team { --team-mark: color-mix(in oklab, var(--team) 78%, #ffffff); }
+
+@media (min-width: 44rem) { :root { --gutter: 1.5rem; } }
+@media (min-width: 80rem) { :root { --gutter: 2rem; } }
+@media (min-width: 112rem) { :root { --page: 94rem; } }
